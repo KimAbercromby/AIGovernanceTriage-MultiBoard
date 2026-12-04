@@ -71,7 +71,7 @@ test("at Medium the carried items go to Gate 5, not Gate 6", () => {
   assert.ok(!gate(route, 6).evidence.includes("Purpose and expected benefits"));
 });
 
-test("Gate plan export leaves column J for the steward and puts the proposed rationale in the handoff", () => {
+test("Gate plan export leaves column J for the AI Governance Lead and puts the proposed rationale in the handoff", () => {
   const p = profile({});
   const r = run(p);
   const csv = logic.buildGatePlanCsv(p, logic.buildRoute(p, r, {}), r);

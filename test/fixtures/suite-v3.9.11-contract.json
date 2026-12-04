@@ -8,6 +8,7 @@
     "AIG-GOV-04": "v1.0 draft",
     "AIG-GOV-05": "v1.0 draft",
     "AIG-GOV-06": "v1.0 draft",
+    "AIG-GOV-07": "v1.0 draft",
     "AIG-INV-01": "v1.0 draft",
     "AIG-INV-02": "v1.0 draft",
     "AIG-INV-03": "v1.0 draft",
@@ -106,7 +107,7 @@
         "Model Card completion",
         "Monitoring in place?",
         "Last review date",
-        "Route / pathway",
+        "Governing tier (or Light-touch)",
         "Intake type",
         "Information asset reference"
       ],
@@ -154,9 +155,9 @@
           "Approved",
           "Approved with conditions",
           "Rejected",
-          "On hold",
+          "Deferred",
           "Suspended",
-          "Superseded"
+          "Retired"
         ],
         "U4:U206": [
           "Required",
