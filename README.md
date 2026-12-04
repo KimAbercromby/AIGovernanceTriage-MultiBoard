@@ -91,10 +91,10 @@ Rules applied (Proposed — for Council confirmation):
   governance, under an existing AIR-ID; a system new to the Council always goes to
   Gate 1, even if free. A change still re-enters intake and is never Light-touch.
   For an existing AIR-ID, both gates stay unless "Is the system's approval current?"
-  is Yes (Unsure counts as No); the governance steward checks it against the Register. What a N/A gate carried (screening
+  is Yes (Unsure counts as No); the AI Governance Lead (or governance secretariat) checks it against the Register. What a N/A gate carried (screening
   outcome, which may be by reference to a current covering assessment; purpose and
   benefits; any assurance opinion) moves to Gate 5 where it applies, otherwise Gate 6.
-  Column J of an N/A row is left for the governance steward; the proposed rationale is
+  Column J of an N/A row is left for the AI Governance Lead (or governance secretariat); the proposed rationale is
   in the handoff guidance column.
 - **Agent Record level (suite version 1.0 draft; Playbook F.3):** after "Assess agency" the tool shows
   the level of AIG-AGT-04 Agent Record the agent needs: Core for every agent that can act;
@@ -151,8 +151,8 @@ Rules applied (Proposed — for Council confirmation):
   export gives paste-ready rows for the Gate plan sheet only: one row per AIG-DEC-01
   decision gate 1 to 6, columns A to L, with Gate / forum from the workbook's gate
   list, Requirement Required or Conditional (Gate 4 Not applicable under the AIG-DEC-01
-  v1.11 rule, with a draft rationale for the steward to confirm) and Plan state Planned
-  (Plan ID and target date left blank for the governance steward), followed by
+  v1.11 rule, with a draft rationale for the AI Governance Lead to confirm) and Plan state Planned
+  (Plan ID and target date left blank for the AI Governance Lead (or governance secretariat)), followed by
   column M left empty and labelled (it is the workbook Row check formula: paste
   columns A to L only) and guidance columns that are not pasted. It never creates Gate Events or Conditions.
 - **AIG-INV-05 Capabilities and System Map:** a proposed controlled catalogue

@@ -83,7 +83,7 @@ test("AIG-INV-04 register handoff: one row per v3.9 column, in order, with contr
   assert.equal(get("Personal / special category data?"), "Yes — special category");
   assert.equal(get("Date first used"), "01/09/2026");
   assert.equal(get("Intake type"), "Retrospective");
-  assert.equal(get("Route / pathway"), "To be determined");
+  assert.equal(get("Governing tier (or Light-touch)"), "To be determined");
   assert.deepEqual(logic.REGISTER_HEADERS, columns(contract["INV-04"]["AI Register"]));
   assert.deepEqual(logic.ASSESSMENT_HEADERS, columns(contract["INV-04"]["Assessment summary"]));
 });

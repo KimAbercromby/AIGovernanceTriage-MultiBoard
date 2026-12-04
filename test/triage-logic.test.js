@@ -144,10 +144,10 @@ test("AIG-DEC-04 gate-plan output is paste-ready for the Gate plan sheet, not an
   const rows = lines.slice(1).map((line) => line.split('","').map((cell) => cell.replace(/^"|"$/g, "")));
   rows.forEach((row) => {
     assert.equal(row.length, header.length);
-    assert.equal(row[0], "", "Plan ID is left for the governance steward");
+    assert.equal(row[0], "", "Plan ID is left for the AI Governance Lead (or governance secretariat)");
     assert.equal(row[1], "AIR-EXAMPLE");
     assert.ok(["Required", "Conditional", "Not applicable"].includes(row[4]));
-    // v3.9.7: column J is left for the governance steward (the DEC-04 row check then
+    // v3.9.7: column J is left for the AI Governance Lead (or governance secretariat) (the DEC-04 row check then
     // asks for the rationale and authority ref); a proposed N/A rationale goes in the
     // handoff guidance column. Gates 1 and 3 can also be proposed N/A (Gate 1 and 3 rule).
     assert.equal(row[9], "");

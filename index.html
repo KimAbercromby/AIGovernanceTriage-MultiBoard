@@ -1829,7 +1829,7 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
                 <option>Yes — Approved (or Approved with conditions) and Active, review not overdue</option>
                 <option>No — suspended, lapsed or review overdue</option>
               </select>
-              <small>Only matters where an existing AIR-ID is entered. Check the AI Register: Approved (or Approved with conditions) and Active, with the review date not passed. If not, Gates 1 and 3 stay. The governance steward checks the answer against the Register.</small>
+              <small>Only matters where an existing AIR-ID is entered. Check the AI Register: Approved (or Approved with conditions) and Active, with the review date not passed. If not, Gates 1 and 3 stay. The AI Governance Lead (or governance secretariat) checks the answer against the Register.</small>
             </label>
             <label class="field">
               <span>Could outputs materially affect individuals or services?</span>
@@ -2743,7 +2743,7 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
   // at Low or Medium, that cannot act: a new system always goes to Gate 1, even if free.
   // Gate 3 is N/A wherever there is no new investment, at Low or Medium, and the use
   // cannot act, for new and existing systems alike. The tool only proposes N/A: the
-  // governance steward confirms it in the Gate Plan with the rule, their name and date.
+  // AI Governance Lead (or governance secretariat) confirms it in the Gate Plan with the rule, their name and date.
   function gates13Rule(profile, results) {
     const common = [];
     // A new use, or a change to a use in governance (re-entry, decision A5); never AI found in use.
@@ -2764,8 +2764,8 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
     const base = `no new funding, licences, charges, procurement or business case; governing tier ${tier}; cannot act`;
     return {
       na1, na3, na: na1 && na3, reasons1, reasons3: common, reasons: reasons1,
-      rationale1: na1 ? `N/A — existing approved system, no new investment (AIG-DEC-01 Gate 1 and 3 rule): ${useWord} under ${profile.registerId}; ${base}. Governance steward checks the Register shows the approval is current and records the rule, their name and date in column J.` : "",
-      rationale3: na3 ? `N/A — no new investment (AIG-DEC-01 Gate 1 and 3 rule): ${base}. Governance steward confirms and records the rule, their name and date in column J.` : "",
+      rationale1: na1 ? `N/A — existing approved system, no new investment (AIG-DEC-01 Gate 1 and 3 rule): ${useWord} under ${profile.registerId}; ${base}. The AI Governance Lead (or governance secretariat) checks the Register shows the approval is current and records the rule, their name and date in column J.` : "",
+      rationale3: na3 ? `N/A — no new investment (AIG-DEC-01 Gate 1 and 3 rule): ${base}. The AI Governance Lead (or governance secretariat) confirms and records the rule, their name and date in column J.` : "",
           };
   }
   const CARRIED_FROM_GATES_1_3 = [
@@ -2821,7 +2821,7 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
         : "free public tool with no contract; no procurement, new contract, licence change or contract variation is needed";
       return {
         route, applies: false, planRequirement: "Not applicable", supplierChecks: "partial",
-        naRationale: `${GATE4_NA_EXISTING}: ${why} (AIG-DEC-01 Gate 4 rule). Supplier checks that still apply: ${SUPPLIER_CHECKS}. Governance steward confirms and adds the authority ref.`,
+        naRationale: `${GATE4_NA_EXISTING}: ${why} (AIG-DEC-01 Gate 4 rule). Supplier checks that still apply: ${SUPPLIER_CHECKS}. The AI Governance Lead (or governance secretariat) confirms and adds the authority ref.`,
         label: GATE4_NA_EXISTING,
         note: route === PROCUREMENT.existing
           ? `Record Gate 4 as N/A in the Gate Plan with the reason. Still complete ${SUPPLIER_CHECKS}. If switching it on needs a licence change or contract variation, Gate 4 applies.`
@@ -2831,7 +2831,7 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
     if (route === PROCUREMENT.inhouse) {
       return {
         route, applies: false, planRequirement: "Not applicable", supplierChecks: "none",
-        naRationale: "N/A (built in-house): no procurement, contract or licence (AIG-DEC-01 Gate 4). Governance steward confirms and adds the authority ref.",
+        naRationale: "N/A (built in-house): no procurement, contract or licence (AIG-DEC-01 Gate 4). The AI Governance Lead (or governance secretariat) confirms and adds the authority ref.",
         label: "N/A (built in-house)",
         note: "Built in-house: mark Gate 4 N/A in the Gate Plan with the reason.",
       };
@@ -2893,7 +2893,7 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
     "AI capability and systems/tools permitted (pointer)", "Date registered",
     "Date first used", "Personal / special category data?", "ATRS requirement",
     "Model Card completion", "Monitoring in place?", "Last review date",
-    "Route / pathway", "Intake type", "Information asset reference",
+    "Governing tier (or Light-touch)", "Intake type", "Information asset reference",
   ];
   const ASSESSMENT_HEADERS = [
     "AIR-ID", "Effective Governance Priority (AIG-ASS-01, after any authorised override)",
@@ -3556,7 +3556,7 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
   // governing tier sets which gates apply; the AGPI priority sets urgency only.
   // Gate 2 and Gate 6 are mandatory for every action-capable use (R1, R2); Gate 4
   // applies when procured; Gate 5 applies from Medium (Playbook §4.6.4).
-  // Non-applicable gates are proposed as Conditional: only the governance steward
+  // Non-applicable gates are proposed as Conditional: only the AI Governance Lead (or governance secretariat)
   // marks a gate N/A in the Gate Plan.
   function buildRoute(profile, results, forums) {
     const configured = { ...DEFAULT_FORUMS, ...(forums || {}) };
@@ -3577,11 +3577,11 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
     const gate2Required = canAct || atLeast("High");
     const gate5Required = atLeast("Medium");
     const g13 = gates13Rule(profile, results);
-    const g13Status = "Not applicable (proposed) · governance steward confirms under the AIG-DEC-01 Gate 1 and 3 rule";
+    const g13Status = "Not applicable (proposed) · AI Governance Lead (or governance secretariat) confirms under the AIG-DEC-01 Gate 1 and 3 rule";
     const boardRecommendation = agencyNum !== null && agencyNum >= 3;
     const status = (required) => required
       ? (retrospective ? "Draft plan — required (retrospective)" : "Draft plan — required")
-      : "Conditional — governance steward confirms or marks N/A in the Gate Plan";
+      : "Conditional — AI Governance Lead (or governance secretariat) confirms or marks N/A in the Gate Plan";
 
     return [
       {
@@ -3702,7 +3702,7 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
         status: gate4.applies === true
           ? (retrospective ? "Draft plan — required (retrospective)" : "Draft plan — required") + " · new contract, licence change or variation"
           : gate4.applies === false
-            ? `${gate4.label} · governance steward confirms the N/A rationale and authority ref`
+            ? `${gate4.label} · AI Governance Lead (or governance secretariat) confirms the N/A rationale and authority ref`
             : "Conditional: procurement route not yet known; answer the procurement question",
         handoff: `Procurement route: ${gate4.route}. ${gate4.note}`,
       },
@@ -3725,7 +3725,7 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
         status: status(gate5Required),
         handoff: gate5Required
           ? "Required for Medium, High and Critical UC-IDs; the named ethics decision owner decides within its delegation."
-          : "At Low, only where the Governance Checklist (AIG-ASS-03) assigns it; otherwise the steward marks N/A in the Gate Plan.",
+          : "At Low, only where the Governance Checklist (AIG-ASS-03) assigns it; otherwise the AI Governance Lead marks N/A in the Gate Plan.",
       },
       {
         sequence: 7,
@@ -3851,14 +3851,14 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
     add(reg, "Next review", "", "Set by the accountable owner from the approved review schedule.");
     add(reg, "UC-ID(s) covered — approved purpose and scope (one per line or AIG-DEC-03 ref)", "", `Approved scope only. Triage covers UC-ID ${uc} ("${usePurpose}"), which is not approved; add it only after the delegated decision is recorded in AIG-DEC-03.`);
     add(reg, "AI capability and systems/tools permitted (pointer)", "", `Permitted capability is set by the authorised decision and AIG-AGT-04, not by intake. Intake context: ${profile.capability || "capability not stated"}; systems/tools: ${profile.systemsAccessed || "not stated"}.`);
-    add(reg, "Date registered", "", "Set by the governance steward when the AIR-ID is registered.");
+    add(reg, "Date registered", "", "Set by the AI Governance Lead (or governance secretariat) when the AIR-ID is registered.");
     add(reg, "Date first used", registerDate(profile.dateFirstUsed), "Operator-entered date (dd/mm/yyyy); verify against the service record.");
     add(reg, "Personal / special category data?", registerDataValue(profile.dataType), "Intake answer mapped to the AIG-INV-04 list; the DPO or privacy owner confirms.");
     add(reg, "ATRS requirement", "To assess", `The case-specific or legal owner confirms. Triage indication: ${results.requirements ? results.requirements.atrs : "owner confirmation pending"}.`);
     add(reg, "Model Card completion", "", "Set from the actual Model Card (AIG-ASS-09) status; not asserted by triage.");
     add(reg, "Monitoring in place?", "", "Set from the actual AIG-OPS-02 record; not asserted by triage.");
     add(reg, "Last review date", "", "Set when an actual review is recorded.");
-    add(reg, "Route / pathway", "To be determined", `System-level route follows the highest applicable UC-ID. This UC-ID triage indicates ${isLightTouch(profile, results) ? "Light-touch" : results.effectiveTierName}${results.agencyPending ? " (at least; agency tier not yet assessed)" : ""}; the AI Governance Lead confirms.`);
+    add(reg, "Governing tier (or Light-touch)", "To be determined", `System-level governing tier follows the highest applicable UC-ID. This UC-ID triage indicates ${isLightTouch(profile, results) ? "Light-touch" : results.effectiveTierName}${results.agencyPending ? " (at least; agency tier not yet assessed)" : ""}; the AI Governance Lead confirms.`);
     add(reg, "Intake type", isFoundInUse(profile) ? "Retrospective" : isReentry(profile) ? "" : "New",
       isReentry(profile)
         ? `${situationOf(profile)}: keep the Intake type already on the AIG-INV-04 row for this AIR-ID; the change re-enters intake and triage on the same AIR-ID.`
@@ -4013,10 +4013,10 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
   // AIG-DEC-01 decision gate (1 to 6). Columns A to L match the workbook exactly and
   // every controlled column holds a value from its dropdown: Gate / forum from the
   // Lists sheet, Requirement Required/Conditional (Not applicable for Gate 4 under the
-  // AIG-DEC-01 rule, with a draft rationale in column J for the steward to confirm),
+  // AIG-DEC-01 rule, with a draft rationale in column J for the AI Governance Lead to confirm),
   // Plan state Planned, Decision scope UC-ID specific. A blank spacer column separates
   // the guidance columns, which are not part of the Gate plan. Plan ID and Target date
-  // stay blank for the governance steward: the tool never issues IDs. The AI
+  // stay blank for the AI Governance Lead (or governance secretariat): the tool never issues IDs. The AI
   // Assurance Board's assurance input is not a decision gate and has no plan row.
   function buildGatePlanCsv(profile, route, results) {
     const situation = situationOf(profile);
@@ -4048,7 +4048,7 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
       gate.forum,
       gate.decision,
       gate.evidence.join("; "),
-      `${gate.status}. ${gate.naRationale ? `Proposed N/A rationale for column J (the steward confirms it and adds the authority ref, their name and date): ${gate.naRationale} ` : ""}${gate.handoff} UC-ID entry state: ${ucIdEntryStatus(profile)}. Exact scoped purpose/outcome: ${profile.usePurpose || profile.purpose || "(not entered)"}. A Gate plan row is a prospective requirement only; not a decision, approval or Gate Event.`,
+      `${gate.status}. ${gate.naRationale ? `Proposed N/A rationale for column J (the AI Governance Lead confirms it and adds the authority ref, their name and date): ${gate.naRationale} ` : ""}${gate.handoff} UC-ID entry state: ${ucIdEntryStatus(profile)}. Exact scoped purpose/outcome: ${profile.usePurpose || profile.purpose || "(not entered)"}. A Gate plan row is a prospective requirement only; not a decision, approval or Gate Event.`,
     ]);
     return toCsv(headers, rows);
   }

@@ -176,7 +176,7 @@ test("T-07: an embedded feature under an existing licence needs no DDQ; Gate 4 N
   assert.ok(evidence.some((e) => e.includes("section 5 (data protection and security) and section 8 (business continuity and exit)")));
   const row = gatePlanRows(p, r).find((x) => x[2] === "Gate 4 Procurement");
   assert.equal(row[4], "Not applicable");
-  assert.equal(row[9], "", "column J is left for the steward");
+  assert.equal(row[9], "", "column J is left for the AI Governance Lead");
   assert.match(row[row.length - 1], /Proposed N\/A rationale for column J[^:]*: N\/A — existing contract \/ free tool: AI feature enabled under an existing contract or licence/);
   assert.ok(contract["DEC-04"]["Gate plan"].lists["E4:E353"].includes(row[4]));
   // Legacy profile (before v3.9.2): embedded source with procurement "No" reads the same.
@@ -201,7 +201,7 @@ test("T-08: the procurement answer drives Gate 4 per the AIG-DEC-01 v1.8 rule, w
       const row = gatePlanRows(p, r).find((x) => x[2] === "Gate 4 Procurement");
       assert.equal(row[4], planRequirement);
       assert.equal(row[9], "");
-      if (rationale) assert.ok(row[row.length - 1].includes(`for column J (the steward confirms it and adds the authority ref, their name and date): ${rationale}`), `${route}: ${row[row.length - 1]}`);
+      if (rationale) assert.ok(row[row.length - 1].includes(`for column J (the AI Governance Lead confirms it and adds the authority ref, their name and date): ${rationale}`), `${route}: ${row[row.length - 1]}`);
       assert.equal(r.requirements.supplierDueDiligence, route === "New contract, licence change or contract variation");
     }
   }
