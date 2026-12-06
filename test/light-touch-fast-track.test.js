@@ -83,7 +83,9 @@ test("Gate plan export leaves column M (the workbook Row check) empty and says s
   const r = run(p);
   const csv = logic.buildGatePlanCsv(p, logic.buildRoute(p, r, {}), r);
   const lines = csv.replace(/^﻿/, "").trim().split("\r\n").map((l) => l.slice(1, -1).split('","'));
-  assert.equal(lines[0][12], logic.GATE_PLAN_ROW_CHECK_NOTE);
-  assert.match(lines[0][12], /paste columns A to L only/);
-  lines.slice(1).forEach((row) => assert.equal(row[12], ""));
+  assert.equal(lines[0][12], "Row check");
+  assert.equal(lines[0][13], "");
+  assert.equal(lines[0][14], logic.GATE_PLAN_ROW_CHECK_NOTE);
+  assert.match(lines[0][14], /paste columns A to L only/);
+  lines.slice(1).forEach((row) => { assert.equal(row[12], ""); assert.equal(row[13], ""); });
 });

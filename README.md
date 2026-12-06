@@ -153,8 +153,9 @@ Rules applied (Proposed — for Council confirmation):
   list, Requirement Required or Conditional (Gate 4 Not applicable under the AIG-DEC-01
   v1.11 rule, with a draft rationale for the AI Governance Lead to confirm) and Plan state Planned
   (Plan ID and target date left blank for the AI Governance Lead (or governance secretariat)), followed by
-  column M left empty and labelled (it is the workbook Row check formula: paste
-  columns A to L only) and guidance columns that are not pasted. It never creates Gate Events or Conditions.
+  column M headed "Row check" exactly as in the workbook and left empty (it is the
+  workbook Row check formula: paste columns A to L only), one blank spacer column,
+  and guidance columns that are not pasted. It never creates Gate Events or Conditions.
 - **AIG-INV-05 Capabilities and System Map:** a proposed controlled catalogue
   artefact, not approved or adopted. Triage offers a
   clearly labelled proposal for outcome-led use cases, capabilities and a UC →

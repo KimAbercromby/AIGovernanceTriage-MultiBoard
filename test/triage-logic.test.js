@@ -138,8 +138,10 @@ test("AIG-DEC-04 gate-plan output is paste-ready for the Gate plan sheet, not an
     "Decision scope (UC-ID specific / Shared system baseline)",
   ]);
   assert.deepEqual(header.slice(0, 12), logic.GATE_PLAN_HEADERS);
-  assert.equal(header[12], logic.GATE_PLAN_ROW_CHECK_NOTE, "column M (the workbook Row check) is labelled, not pasted");
-  assert.ok(header.slice(13).every((h) => h.startsWith("Guidance only, do not paste")));
+  assert.equal(header[12], "Row check", "column M has the workbook's own header");
+  assert.equal(header[13], "", "one blank spacer column before the guidance");
+  assert.equal(header[14], logic.GATE_PLAN_ROW_CHECK_NOTE, "the first guidance column says column M is never pasted");
+  assert.ok(header.slice(14).every((h) => h.startsWith("Guidance only, do not paste")));
   assert.equal(lines.length, route.filter((gate) => gate.gate).length + 1);
   const rows = lines.slice(1).map((line) => line.split('","').map((cell) => cell.replace(/^"|"$/g, "")));
   rows.forEach((row) => {
