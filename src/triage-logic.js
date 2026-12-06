@@ -1595,8 +1595,10 @@
     "Decision scope (UC-ID specific / Shared system baseline)",
   ];
   // Column M of the Gate plan sheet is the workbook's Row check formula. The export
-  // leaves it empty and says so, so pasting a whole row does not go unnoticed.
-  const GATE_PLAN_ROW_CHECK_NOTE = "Column M is the workbook Row check: paste columns A to L only, never over M";
+  // gives it the workbook's own header and leaves it empty; after one blank spacer
+  // column, the first guidance column says so, so pasting a whole row does not go unnoticed.
+  const GATE_PLAN_ROW_CHECK_HEADER = "Row check";
+  const GATE_PLAN_ROW_CHECK_NOTE = "Guidance only, do not paste: Column M is the workbook Row check: paste columns A to L only, never over M";
   const GATE_PLAN_GUIDANCE_HEADERS = [
     "Guidance only, do not paste: configured forum or decision-maker",
     "Guidance only, do not paste: decision question for the forum",
@@ -1625,7 +1627,7 @@
     const basis = results
       ? `Triage prompt: AGPI ${results.agpiScore} (${results.priority.label}; urgency only); governing tier ${results.effectiveTierName}${results.agencyPending ? " (at least; agency tier not yet assessed)" : ""}. Verify against current AIG-ASS-01 / AIG-ASS-02 before relying on it.`
       : "Add the AIG-ASS-01 / AIG-ASS-02 reference";
-    const headers = [...GATE_PLAN_HEADERS, GATE_PLAN_ROW_CHECK_NOTE, ...GATE_PLAN_GUIDANCE_HEADERS];
+    const headers = [...GATE_PLAN_HEADERS, GATE_PLAN_ROW_CHECK_HEADER, "", GATE_PLAN_ROW_CHECK_NOTE, ...GATE_PLAN_GUIDANCE_HEADERS];
     const rows = route.filter((gate) => gate.gate).map((gate) => [
       "",
       profile.registerId || "",
@@ -1640,6 +1642,8 @@
       profile.ucId || "",
       "UC-ID specific",
       "",
+      "",
+      "Leave column M blank: the workbook Row check formula fills it",
       gate.forum,
       gate.decision,
       gate.evidence.join("; "),
@@ -2944,6 +2948,7 @@
     agenticContextKey,
     currentAgenticAssessment,
     buildGatePlanCsv,
+    GATE_PLAN_ROW_CHECK_HEADER,
     GATE_PLAN_ROW_CHECK_NOTE,
     REGISTER_LIFECYCLE_STAGES,
     GATE_PLAN_HEADERS,
