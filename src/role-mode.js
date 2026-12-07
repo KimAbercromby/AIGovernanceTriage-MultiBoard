@@ -9,7 +9,10 @@
 //    Owner's file so nothing is retyped.
 //
 // This layer only changes what is shown and how questions are worded. It never
-// changes a field's value, option text or any calculation in triage-logic.js.
+// changes option text or any calculation in triage-logic.js. In the Service Owner
+// view only, five yes/no-style questions start on a blank "Choose…" so an untouched
+// question is sent as "Not answered", not as a silent default; the Lead view gets
+// its defaults back unchanged.
 (function () {
   "use strict";
 
@@ -41,6 +44,10 @@
     dateFirstUsed: "If you are already using it, when did you start?",
   };
   const REQUIRED = ["systemName", "purpose", "usePurpose"];
+  // Questions whose first option would otherwise read as a real answer (for example
+  // "Internally developed" or "No") if the Service Owner never touched them.
+  const NO_DEFAULT = ["source", "actionAuthority", "dataType", "affectsIndividuals", "publicFacing"];
+  const NOT_ANSWERED = "Not answered";
 
   // AIG-INV-02 Part B: the ten Fast-Track eligibility questions, word for word. The form
   // is the only place they are held; test/role-mode.test.js checks this copy against it.
@@ -95,6 +102,46 @@
     const control = field.querySelector("input, select, textarea");
     if (control && !(control.id in SERVICE_OWNER_FIELDS)) field.classList.add("lead-only-field");
   });
+
+  // ---- Service Owner: one use per description (AIG-INV-03 §2 "Uses of this system") ----
+  const useField = byId("usePurpose") && byId("usePurpose").closest(".field");
+  if (useField) {
+    const hint = document.createElement("p");
+    hint.className = "so-hint";
+    hint.textContent = "More than one use? Describe each one separately (for example, drafting letters and summarising meeting notes are two uses). The AI Governance Lead gives each use its own UC-ID.";
+    useField.insertAdjacentElement("afterend", hint);
+  }
+
+  // ---- Service Owner: blank "Choose…" start for NO_DEFAULT questions ----
+  const touched = new Set();
+  const savedDefault = new Map();
+  profile.addEventListener("change", function (e) {
+    if (e.isTrusted && e.target && NO_DEFAULT.includes(e.target.id)) touched.add(e.target.id);
+  });
+  function setPlaceholders(on) {
+    NO_DEFAULT.forEach((id) => {
+      const el = byId(id);
+      if (!el || el.tagName !== "SELECT") return;
+      let ph = el.querySelector("option[data-so-placeholder]");
+      if (on) {
+        if (!ph) {
+          ph = document.createElement("option");
+          ph.value = "";
+          ph.textContent = "Choose…";
+          ph.setAttribute("data-so-placeholder", "");
+          el.insertBefore(ph, el.firstChild);
+        }
+        if (!touched.has(id)) {
+          if (!savedDefault.has(id)) savedDefault.set(id, el.value);
+          el.value = "";
+        }
+      } else if (ph) {
+        if (el.value === "" && savedDefault.has(id)) el.value = savedDefault.get(id);
+        ph.remove();
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    });
+  }
 
   // ---- Service Owner: the ten Fast-Track questions ----
   const ft = document.createElement("section");
@@ -169,7 +216,7 @@
     '<h2 id="soFinishTitle">Send your answers to the AI Governance Lead</h2>' +
     "<p>Download your answers and email the file to the AI Governance Lead. They check the answers with you, " +
     "work out the governance priority and risk, and tell you which route your use will follow and what you need to provide. " +
-    "You do not need to score anything yourself.</p>" +
+    "You do not need to score anything yourself. Your AI Governance Lead uses this to prepare your AI Intake Form (AIG-INV-03); you will still sign its Section 7 declaration.</p>" +
     '<p class="export-actions"><button type="button" id="soDownload"><span class="btn-main">Download my answers for the AI Governance Lead</span>' +
     '<span class="btn-ref">A small file to attach to an email · nothing is sent from this page</span></button></p>' +
     '<p class="provisional-cue" id="soMessage" role="status"></p>' +
@@ -192,12 +239,20 @@
       missing.focus();
       return;
     }
+    const ftAnswers = fastTrackAnswers();
+    const blanks = ftAnswers.filter((x) => !x.answer).length +
+      NO_DEFAULT.filter((id) => byId(id) && byId(id).value === "").length;
+    if (blanks && this.dataset.confirmBlank !== "yes") {
+      this.dataset.confirmBlank = "yes";
+      msg.textContent = blanks + " question(s) are not answered yet. Please answer them, or choose Not sure. To send the file as it is, click Download again: unanswered questions are marked “Not answered” for the AI Governance Lead to check with you.";
+      return;
+    }
+    this.dataset.confirmBlank = "";
     const fields = {};
     Object.keys(SERVICE_OWNER_FIELDS).forEach((id) => {
       const el = byId(id);
-      if (el) fields[id] = el.value.trim();
+      if (el) fields[id] = NO_DEFAULT.includes(id) && el.value === "" ? NOT_ANSWERED : el.value.trim();
     });
-    const ftAnswers = fastTrackAnswers();
     fields.fastTrack = fastTrackOutcome(ftAnswers);
     const record = {
       kind: FILE_KIND,
@@ -327,6 +382,7 @@
       ? "<strong>Draft for review.</strong> This page helps you describe your AI system for the AI Governance Lead. It does not approve anything or decide the route."
       : draftOriginal;
     body.classList.toggle("role-so", so);
+    setPlaceholders(so);
     body.classList.toggle("role-lead", !so);
     Object.keys(SERVICE_OWNER_FIELDS).forEach((id) => setLabel(id, so ? SERVICE_OWNER_FIELDS[id] : null));
     if (headingParts.eyebrow) headingParts.eyebrow.textContent = so ? "Your system" : headingOriginal.eyebrow;

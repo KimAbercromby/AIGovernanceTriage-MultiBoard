@@ -2481,8 +2481,7 @@
         ? "Post-retirement / lessons-learned review scheduled"
         : (ret.postReview || na)),
       line("Escalation requirements", na),
-      line("Action closure status", "Not independently verified — no readiness or completion conclusion"),
-      line("Conditions verified by / date", na),
+      line("Condition tracking", "AIG-DEC-04 Conditions, under each Condition ID (owner, due date, state and verification); not independently verified here"),
     );
 
     heading("5. Authorisation");
