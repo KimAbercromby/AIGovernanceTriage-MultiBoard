@@ -1229,9 +1229,21 @@
     return logic.buildDecisionReadyHandoff(calculation);
   }
 
+  // An action-capable use ("Can it act?" Yes or Unsure) has no governing tier until
+  // Assess agency is run (AIG-ASS-02 C43 shows Incomplete), so the tier-bearing
+  // handoffs wait for it, as the agent exports do.
+  function agencyPendingBlocksExport(calculation) {
+    if (!calculation.results.agencyPending) return false;
+    byId("validationMessage").textContent =
+      "Run Assess agency before downloading this handoff.";
+    byId("agenticStep").scrollIntoView({ behavior: "smooth", block: "start" });
+    return true;
+  }
+
   function gateReadyExport() {
     if (!validateForExport()) return;
     const calculation = update();
+    if (agencyPendingBlocksExport(calculation)) return;
     download(
       safeSlug(calculation.profile.systemName) + "-decision-ready-paper-review-handoff.csv",
       gateReadyPrefillCsv(calculation),
@@ -1326,6 +1338,7 @@
   function riskExport() {
     if (!validateForExport()) return;
     const calculation = update();
+    if (agencyPendingBlocksExport(calculation)) return;
     download(
       `${safeSlug(calculation.profile.systemName)}-risk-assessment-prefill.csv`,
       riskPrefillCsv(calculation),
