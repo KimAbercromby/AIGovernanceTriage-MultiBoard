@@ -79,3 +79,9 @@ test("every class, audience and LGA tier the tool writes is in the sheet's contr
     assert.ok(listFor("J").includes(row[9]), row[9]);
   }
 });
+test("personal agent row cites the platform's UC-ID (Playbook F.8)", () => {
+  const i = logic.PLATFORM_AGENT_HEADERS.indexOf("Pattern UC-ID");
+  assert.equal(logic.buildPlatformAgentRow(base(), null, new Date(2026, 11, 8))[i], "Platform’s UC-ID");
+  assert.equal(logic.buildPlatformAgentRow(base({ patternUcId: "UC-0500" }), null, new Date(2026, 11, 8))[i], "UC-0500");
+  assert.match(logic.platformAgentScreen(base()).nextSteps.join(" "), /platform agent UC-ID/);
+});
