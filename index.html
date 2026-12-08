@@ -1652,7 +1652,7 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
             <label class="field"><span>Does it match a pattern the AI Governance Lead has approved?</span>
               <select id="paMatchesPattern"><option>No</option><option>Yes</option><option>Unsure</option></select>
             </label>
-            <label class="field"><span>Pattern UC-ID <small>if it matches one</small></span><input id="paPatternUcId" autocomplete="off" placeholder="UC-XXXX"></label>
+            <label class="field"><span>Pattern UC-ID <small>if it matches one; for a personal agent, the platform’s UC-ID</small></span><input id="paPatternUcId" autocomplete="off" placeholder="UC-XXXX"></label>
           </div>
           <h3>Triggers for individual governance</h3>
           <p class="sublede">Answer each one. Unsure is treated as Yes.</p>
@@ -5146,7 +5146,7 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
         triggersMet: [],
         canAct: "Assisted (T1) at platform level, covered by the platform’s Gate 2 and Gate 6 evidence",
         nextSteps: [
-          "No individual intake or triage. Covered by the platform’s Register entry and the AI Acceptable Use Policy (§5.4).",
+          "No individual intake or triage. Covered by the platform’s UC-ID (its platform agent UC-ID once actions are enabled; Playbook F.8) and the AI Acceptable Use Policy (§5.4).",
           "The user checks every output.",
           "It is picked up by the quarterly inventory review if it is later shared or gains connectors or actions.",
         ],
@@ -5206,7 +5206,7 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
       a.builtBy || "",
       a.owner || "",
       a.audience || "",
-      s.cls === "pattern" || s.cls === "patternCandidate" ? (a.patternUcId || "Pending") : "",
+      s.cls === "pattern" || s.cls === "patternCandidate" ? (a.patternUcId || "Pending") : s.cls === "personal" ? (a.patternUcId || "Platform’s UC-ID") : "",
       s.cls === "individual" ? "Pending — issue at Intake" : "",
       s.label,
       s.lgaTier,
@@ -5800,7 +5800,7 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
     }
     const situation = logic.situationOf(profile);
     if (situation === logic.SITUATIONS.change) {
-      return "Change to a use in governance: this is re-entry. The changed use returns to full intake and triage on the same AIR-ID (Gate 7), never the light-touch route; tick the Material change trigger if the change is significant. ";
+      return "Change to a use in governance: this is re-entry. The changed use returns to full intake and triage on the same AIR-ID (Gate 7), never the light-touch route. It keeps its UC-ID, unless the use can now act and could not before, when it takes a new UC-ID (Playbook §3.10.5); tick the Material change trigger if the change is significant. ";
     }
     if (situation === logic.SITUATIONS.approved) {
       return "Already approved: if this use matches the approval exactly (AIR-ID, UC-ID, purpose, data, users and conditions in AIG-DEC-03, with the Register showing Approved and Active), no new triage is needed; use it within scope. If anything differs, it is a change and re-enters intake, as triaged here. ";

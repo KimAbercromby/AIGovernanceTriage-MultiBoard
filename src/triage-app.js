@@ -407,7 +407,7 @@
     }
     const situation = logic.situationOf(profile);
     if (situation === logic.SITUATIONS.change) {
-      return "Change to a use in governance: this is re-entry. The changed use returns to full intake and triage on the same AIR-ID (Gate 7), never the light-touch route; tick the Material change trigger if the change is significant. ";
+      return "Change to a use in governance: this is re-entry. The changed use returns to full intake and triage on the same AIR-ID (Gate 7), never the light-touch route. It keeps its UC-ID, unless the use can now act and could not before, when it takes a new UC-ID (Playbook §3.10.5); tick the Material change trigger if the change is significant. ";
     }
     if (situation === logic.SITUATIONS.approved) {
       return "Already approved: if this use matches the approval exactly (AIR-ID, UC-ID, purpose, data, users and conditions in AIG-DEC-03, with the Register showing Approved and Active), no new triage is needed; use it within scope. If anything differs, it is a change and re-enters intake, as triaged here. ";

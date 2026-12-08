@@ -2739,7 +2739,7 @@
         triggersMet: [],
         canAct: "Assisted (T1) at platform level, covered by the platform’s Gate 2 and Gate 6 evidence",
         nextSteps: [
-          "No individual intake or triage. Covered by the platform’s Register entry and the AI Acceptable Use Policy (§5.4).",
+          "No individual intake or triage. Covered by the platform’s UC-ID (its platform agent UC-ID once actions are enabled; Playbook F.8) and the AI Acceptable Use Policy (§5.4).",
           "The user checks every output.",
           "It is picked up by the quarterly inventory review if it is later shared or gains connectors or actions.",
         ],
@@ -2799,7 +2799,7 @@
       a.builtBy || "",
       a.owner || "",
       a.audience || "",
-      s.cls === "pattern" || s.cls === "patternCandidate" ? (a.patternUcId || "Pending") : "",
+      s.cls === "pattern" || s.cls === "patternCandidate" ? (a.patternUcId || "Pending") : s.cls === "personal" ? (a.patternUcId || "Platform’s UC-ID") : "",
       s.cls === "individual" ? "Pending — issue at Intake" : "",
       s.label,
       s.lgaTier,
