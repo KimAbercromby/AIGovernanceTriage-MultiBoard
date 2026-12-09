@@ -627,7 +627,7 @@
         ]
       },
       "formulas": {
-        "C43": "=IF(OR(C82=\"AGENTIC TRIGGER CONFLICT\",C82=\"Incomplete\",C38=\"\",C41=\"\",C42=\"Incomplete\"),\"Incomplete\",INDEX({\"Low\",\"Medium\",\"High\",\"Critical\"},MAX(MATCH(IF(E41=\"Yes\",C41,C38),{\"Low\",\"Medium\",\"High\",\"Critical\"},0),MATCH(C42,{\"Low\",\"Medium\",\"High\",\"Critical\"},0),IF(C82=\"Critical\",4,IF(C82=\"High\",3,IF(C82=\"Medium\",2,1))),IF(C28=5,2,1))))",
+        "C43": "=IF(OR(C82=\"AGENTIC TRIGGER CONFLICT\",AND(C66=\"No\",OR(C56=\"Yes\",C56=\"Unsure\")),AND(D20<>\"UC-ID recorded\",D20<>\"SYSTEM BASELINE ONLY — NOT USE APPROVAL\"),C82=\"Incomplete\",C38=\"\",C41=\"\",C42=\"Incomplete\"),\"Incomplete\",INDEX({\"Low\",\"Medium\",\"High\",\"Critical\"},MAX(MATCH(IF(E41=\"Yes\",C41,C38),{\"Low\",\"Medium\",\"High\",\"Critical\"},0),MATCH(C42,{\"Low\",\"Medium\",\"High\",\"Critical\"},0),IF(C82=\"Critical\",4,IF(C82=\"High\",3,IF(C82=\"Medium\",2,1))),IF(C28=5,2,1))))",
         "C82": "=IF(C66<>\"Yes\",\"\",IF(COUNT(C67:C71)<5,\"Incomplete\",IF(AND(C56=\"No\",OR(C68>=2,IF(ISNUMBER(MATCH(LEFT(C73,2),{\"T0\",\"T1\",\"T2\",\"T3\",\"T4\",\"T5\"},0)),INDEX({\"None\",\"None\",\"Medium\",\"High\",\"High\",\"Critical\"},MATCH(LEFT(C73,2),{\"T0\",\"T1\",\"T2\",\"T3\",\"T4\",\"T5\"},0)),IF(OR(LEFT(C74,9)=\"Executive\",LEFT(C74,8)=\"Critical\",ISNUMBER(SEARCH(\"minimum pathway Critical\",C74))),\"Critical\",IF(OR(LEFT(C74,4)=\"High\",ISNUMBER(SEARCH(\"minimum pathway High\",C74)),ISNUMBER(SEARCH(\"(higher gate)\",C74))),\"High\",IF(OR(LEFT(C74,6)=\"Medium\",LEFT(C74,23)=\"Agentic controls review\",ISNUMBER(SEARCH(\"minimum pathway Medium\",C74))),\"Medium\",\"None\"))))=\"Critical\")),\"AGENTIC TRIGGER CONFLICT\",IF(ISNUMBER(MATCH(LEFT(C73,2),{\"T0\",\"T1\",\"T2\",\"T3\",\"T4\",\"T5\"},0)),INDEX({\"None\",\"None\",\"Medium\",\"High\",\"High\",\"Critical\"},MATCH(LEFT(C73,2),{\"T0\",\"T1\",\"T2\",\"T3\",\"T4\",\"T5\"},0)),IF(OR(LEFT(C74,9)=\"Executive\",LEFT(C74,8)=\"Critical\",ISNUMBER(SEARCH(\"minimum pathway Critical\",C74))),\"Critical\",IF(OR(LEFT(C74,4)=\"High\",ISNUMBER(SEARCH(\"minimum pathway High\",C74)),ISNUMBER(SEARCH(\"(higher gate)\",C74))),\"High\",IF(OR(LEFT(C74,6)=\"Medium\",LEFT(C74,23)=\"Agentic controls review\",ISNUMBER(SEARCH(\"minimum pathway Medium\",C74))),\"Medium\",\"None\")))))))",
         "E41": "=IF(AND(E37=\"Yes\",E38<>\"\",OR(AND(C38<>\"High\",C38<>\"Critical\"),AND(E39=\"Yes\",E40<>\"\"))),\"Yes\",\"No\")"
       },
@@ -845,9 +845,12 @@
         "Multiplier: Tool discovery",
         "Multiplier: Goal adaptation",
         "Multiplier: External comms",
-        "Notes"
+        "Notes",
+        "Row check"
       ],
-      "formulaColumns": [],
+      "formulaColumns": [
+        "V"
+      ],
       "lists": {
         "C5:O203": [
           "No",
@@ -879,9 +882,12 @@
         "Owner",
         "Evidence Ref",
         "Expiry / Review",
-        "Compensating Control"
+        "Compensating Control",
+        "Row check"
       ],
-      "formulaColumns": [],
+      "formulaColumns": [
+        "N"
+      ],
       "controlIds": [
         "ASI01",
         "ASI02",
@@ -922,9 +928,12 @@
         "Scope (actions / data / limits)",
         "Environment (stage)",
         "Exposure",
-        "ASBOM record version"
+        "ASBOM record version",
+        "Row check"
       ],
-      "formulaColumns": []
+      "formulaColumns": [
+        "V"
+      ]
     },
     "Platform Agent Inventory": {
       "source": {

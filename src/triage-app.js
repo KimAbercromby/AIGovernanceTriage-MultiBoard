@@ -1288,9 +1288,10 @@
       "Triage seed only. Verify selected capabilities and multipliers; unselected fields remain blank pending No / Yes / Scoped confirmation."
     ];
     // Columns match AIG-AGT-04 "Capability Vector" row 4 (A to U) exactly, so the row
-    // can be pasted; the guidance column after the blank spacer is not pasted.
+    // can be pasted; column V is the workbook Row check formula, so nothing is pasted
+    // from column V onwards.
     return logic.toCsv(
-      [...headers, "", "Guidance only, do not paste: field/value status"],
+      [...headers, "Guidance only, do not paste: Column V is the workbook Row check: paste columns A to U only, never over V", "Guidance only, do not paste: field/value status"],
       [[
         ...row,
         "",
