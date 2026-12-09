@@ -183,12 +183,15 @@ test("AIG-AGT-04 Agent Record handoff lists every v3.9 column (row 4) in order",
   assert.ok(labels.slice(expected.length).every((l) => l.startsWith("Note (not a column)")));
 });
 
-test("AIG-AGT-04 Capability Vector CSV headers equal row 4 (A–U) exactly", () => {
+test("AIG-AGT-04 Capability Vector CSV headers equal row 4 (A–U) exactly; column V Row check is never pasted", () => {
   const start = app.indexOf("const headers = [", app.indexOf("function capabilityVectorPrefillCsv"));
   const block = app.slice(start, app.indexOf("];", start));
   const headers = [...block.matchAll(/"([^"\n]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(headers, contract["AGT-04"]["Capability Vector"].headers);
-  assert.match(app, /\[\.\.\.headers, "", "Guidance only, do not paste: field\/value status"\]/);
+  const spec = contract["AGT-04"]["Capability Vector"];
+  assert.deepEqual(spec.formulaColumns, ["V"]);
+  assert.equal(spec.headers[21], "Row check");
+  assert.deepEqual(headers, spec.headers.slice(0, 21));
+  assert.match(app, /\[\.\.\.headers, "Guidance only, do not paste: Column V is the workbook Row check: paste columns A to U only, never over V", "Guidance only, do not paste: field\/value status"\]/);
 });
 
 test("agentic governance handoff uses exact v3.9 field names and controlled values", () => {
