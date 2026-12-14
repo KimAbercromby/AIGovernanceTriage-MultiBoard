@@ -68,7 +68,7 @@
       name: "Strategic Value and Organisational Dependency",
       weight: 10,
       question:
-        "How important is the AI to delivering strategic objectives and operational performance?",
+        "How dependent would the Council become on this use for its strategic objectives and operational performance, and how hard would it be to withdraw?",
     },
     {
       id: "oversight",
