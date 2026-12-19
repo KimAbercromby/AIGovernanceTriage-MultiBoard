@@ -1126,7 +1126,7 @@
   // business continuity link (Civil Contingencies Act 2004; AIG-AIMS-05 REQ-054); the label and question are
   // quoted exactly from AIG-OPS-01 (unchanged from v1.6) and are evidenced at Gate 6 (go-live).
   const BUSINESS_CONTINUITY_LINK =
-    "AIG-OPS-01 section 8, Business continuity link (Proposed — for Council confirmation): Is this service a prioritised activity in the Council's business continuity plan? Yes / No / Not known. If yes, give the plan reference and confirm the fallback above is consistent with it.";
+    "AIG-OPS-01 section 8, Business continuity link (Proposed — for Council confirmation): Is this service a prioritised activity in the Council’s business continuity plan? Yes / No / Not known. If yes, give the plan reference and confirm the fallback above is consistent with it.";
 
   const ADVERSARIAL_TEST =
     "Adversarial test for resident-facing generative AI (AIG-ASS-11 Section 7) before go-live (Gate 6) (Proposed — for Council confirmation)";
