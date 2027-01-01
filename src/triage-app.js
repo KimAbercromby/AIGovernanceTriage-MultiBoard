@@ -1027,7 +1027,7 @@
       ["Rollback capability?", ""],
       ["Evaluation / red-team status", ""],
       ["Date authorised", ""],
-      ["Authority expiry / next reauthorisation", ""],
+      ["Authority expiry / next re-authorisation", ""],
       ["Governance Approval Status", ""],
       ["Operational Status", ""],
       ["Notes", "Proposed purpose from intake: " + (p.purpose || "") +
@@ -1166,7 +1166,7 @@
       ["Self-modification", "Multiplier: Self-modification"],
       ["Tool discovery", "Multiplier: Tool discovery"],
       ["Goal adaptation", "Multiplier: Goal adaptation"],
-      ["External communication", "Multiplier: External comms"],
+      ["External communication", "Multiplier: External communications"],
     ].forEach(([name, field]) => add(
       vector, field, a.multipliers.includes(name) ? "Yes" : "",
       "Confirm scope; blank is unknown"
@@ -1261,7 +1261,7 @@
       "Persuade","Code","Discover","Persist","Replicate","Learn","Escalate",
       "Multiplier: Credential access","Multiplier: Self-modification",
       "Multiplier: Tool discovery","Multiplier: Goal adaptation",
-      "Multiplier: External comms","Notes"
+      "Multiplier: External communications","Notes"
     ];
     const yesOrBlank = (name) => selected.has(name) ? "Yes" : "";
     const row = [
