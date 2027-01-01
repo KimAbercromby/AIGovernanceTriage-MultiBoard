@@ -255,7 +255,7 @@
         "Target date",
         "Responsible role",
         "Plan state",
-        "N-A / waiver rationale and authority ref",
+        "N/A / waiver rationale and authority ref",
         "UC-ID scope(s) (blank only for explicit system baseline)",
         "Decision scope (UC-ID specific / Shared system baseline)",
         "Row check"
@@ -673,7 +673,7 @@
         "Rollback capability?",
         "Evaluation / red-team status",
         "Date authorised",
-        "Authority expiry / next reauthorisation",
+        "Authority expiry / next re-authorisation",
         "Governance Approval Status",
         "Operational Status",
         "Notes",
@@ -844,7 +844,7 @@
         "Multiplier: Self-modification",
         "Multiplier: Tool discovery",
         "Multiplier: Goal adaptation",
-        "Multiplier: External comms",
+        "Multiplier: External communications",
         "Notes",
         "Row check"
       ],
@@ -1008,7 +1008,7 @@
         "Proposed links",
         "Links needing review",
         "Review state",
-        "Review notes / N-A rationale",
+        "Review notes / N/A rationale",
         "Row check"
       ],
       "formulaColumns": [

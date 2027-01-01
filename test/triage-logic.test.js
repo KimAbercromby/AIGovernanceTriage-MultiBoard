@@ -133,7 +133,7 @@ test("AIG-DEC-04 gate-plan output is paste-ready for the Gate plan sheet, not an
   assert.deepEqual(header.slice(0, 12), [
     "Plan ID", "AIR-ID", "Gate / forum", "Trigger / stage", "Requirement",
     "Basis / triage ref", "Target date", "Responsible role", "Plan state",
-    "N-A / waiver rationale and authority ref",
+    "N/A / waiver rationale and authority ref",
     "UC-ID scope(s) (blank only for explicit system baseline)",
     "Decision scope (UC-ID specific / Shared system baseline)",
   ]);

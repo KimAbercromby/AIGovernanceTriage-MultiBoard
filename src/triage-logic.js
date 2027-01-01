@@ -1590,7 +1590,7 @@
     "Target date",
     "Responsible role",
     "Plan state",
-    "N-A / waiver rationale and authority ref",
+    "N/A / waiver rationale and authority ref",
     "UC-ID scope(s) (blank only for explicit system baseline)",
     "Decision scope (UC-ID specific / Shared system baseline)",
   ];
@@ -2322,7 +2322,7 @@
     add(plan, "Target date", ret.decommissionDate ? retFmtDate(ret.decommissionDate) : "", "Proposed target only; not an actual decision or decommission date.");
     add(plan, "Responsible role", "", "Accountable role to be supplied and verified; no assignment or delegation is made.");
     add(plan, "Plan state", "Planned", "Controlled value for a prospective requirement; never an actual Gate Event or completed status.");
-    add(plan, "N-A / waiver rationale and authority ref", "", "No waiver proposed or authorised by this handoff.");
+    add(plan, "N/A / waiver rationale and authority ref", "", "No waiver proposed or authorised by this handoff.");
     add(plan, "UC-ID scope(s) (blank only for explicit system baseline)", ret.ucIds, ucReview);
     add(plan, "Decision scope (UC-ID specific / Shared system baseline)", scope, "Choose UC-ID specific when retiring named uses; Shared system baseline only when retiring the whole system.");
 
@@ -2565,7 +2565,7 @@
     "AIR-ID", "Agent Name", "Approved Purpose (mandate)", "Business Owner", "Operator / Platform", "Agency Tier",
     "Agency profile ref (Agency Profile sheet — the record)",
     "Permission Scope (summary)", "Identity / credential provenance", "Suspension mechanism", "Rollback capability?",
-    "Authority expiry / next reauthorisation", "Human Oversight Mode", "AG-ID",
+    "Authority expiry / next re-authorisation", "Human Oversight Mode", "AG-ID",
     "UC-ID(s) within this authority envelope (reference only)", "ASBOM record version",
     "Permitted autonomy level (granted at Gate 6)", "Permitted autonomy decision ref (AIG-DEC-03)",
   ];
