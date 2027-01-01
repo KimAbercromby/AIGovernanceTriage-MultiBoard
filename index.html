@@ -1696,7 +1696,7 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
                 <option>Found already in use</option>
                 <option>Already approved</option>
               </select>
-              <small>AI found already in use always goes through full retrospective intake, never Fast Track or the light-touch route. A change to a use already in governance re-enters intake on the same AIR-ID. Already approved: check the use matches the approval exactly; anything different is a change.</small>
+              <small>AI found already in use always goes through full retrospective intake, never Fast Track or the Light-touch route. A change to a use already in governance re-enters intake on the same AIR-ID. Already approved: check the use matches the approval exactly; anything different is a change.</small>
             </label>
             <label class="field">
               <span>Fast-Track Screening (AIG-INV-02)</span>
@@ -3429,7 +3429,7 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
       req.eia.startsWith("Potential full assessment") ||
       req.humanRightsPotential ||
       req.supplierDueDiligence;
-    // v3.9.2 (T-01): only a new use can take the light-touch route. AI found already
+    // v3.9.2 (T-01): only a new use can take the Light-touch route. AI found already
     // in use goes through full retrospective intake; a changed use re-enters intake.
     const newUse = situationOf(profile) === SITUATIONS.new && !isFoundInUse(profile);
     return newUse && !results.governanceInvestigation && lowPriority && results.effectiveTierName === "Low" &&
@@ -3482,7 +3482,7 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
     // Appendix A.4: every model has a model card; proportionate for light-touch.
     evidence.push(lightTouch ? "Model Card (short form: purpose, limits, owner)" : "Model Card");
     evidence.push(
-      "Evidence Index",
+      "Evidence index",
       "Equality Act 2010 section 149 screening (all tiers; equality-owner confirmation)",
       "Human Rights Act 1998 section 6 screening (all tiers; legal-owner confirmation)",
       "Data protection and privacy screening (all tiers; DPO confirmation where relevant)",
@@ -3752,7 +3752,7 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
           "Monitoring plan with agreed thresholds and who agreed them (AIG-OPS-01 section 7; AIG-OPS-02)",
           "Incident, rollback and suspension arrangements",
           BUSINESS_CONTINUITY_LINK,
-          "Final Model Card and Evidence Index",
+          "Final Model Card and Evidence index",
           ...(atLeast("High") || canAct ? ["Security Review (AIG-ASS-11) outcome confirmed"] : []),
           ...(isResidentFacingGenerativeMedium(profile, results) ? [ADVERSARIAL_TEST] : []),
           "ATRS applicability / publication owner confirmation and evidence reference (pending; case-specific)",
@@ -5796,11 +5796,11 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
   // intake, never light-touch; change (or use beyond an approval) → re-entry.
   function situationNote(profile) {
     if (logic.isFoundInUse(profile)) {
-      return "Found already in use: AI already in use always goes through full retrospective intake (AIG-INV-03) and triage, never Fast Track or the light-touch route. Register it on AIG-INV-04 (Intake type Retrospective) and apply a precautionary pause if there is a real risk of harm (Playbook \u00a74.7.17). ";
+      return "Found already in use: AI already in use always goes through full retrospective intake (AIG-INV-03) and triage, never Fast Track or the Light-touch route. Register it on AIG-INV-04 (Intake type Retrospective) and apply a precautionary pause if there is a real risk of harm (Playbook \u00a74.7.17). ";
     }
     const situation = logic.situationOf(profile);
     if (situation === logic.SITUATIONS.change) {
-      return "Change to a use in governance: this is re-entry. The changed use returns to full intake and triage on the same AIR-ID (Gate 7), never the light-touch route. It keeps its UC-ID, unless the use can now act and could not before, or it is moving to a different system (a new AIR-ID), when it takes a new UC-ID (Playbook §3.10.5); tick the Material change trigger if the change is significant. ";
+      return "Change to a use in governance: this is re-entry. The changed use returns to full intake and triage on the same AIR-ID (Gate 7), never the Light-touch route. It keeps its UC-ID, unless the use can now act and could not before, or it is moving to a different system (a new AIR-ID), when it takes a new UC-ID (Playbook §3.10.5); tick the Material change trigger if the change is significant. ";
     }
     if (situation === logic.SITUATIONS.approved) {
       return "Already approved: if this use matches the approval exactly (AIR-ID, UC-ID, purpose, data, users and conditions in AIG-DEC-03, with the Register showing Approved and Active), no new triage is needed; use it within scope. If anything differs, it is a change and re-enters intake, as triaged here. ";
@@ -8405,7 +8405,7 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
   ft.innerHTML =
     '<p class="eyebrow">Quick screening (Fast-Track, AIG-INV-02)</p>' +
     '<h2 id="soFastTrackTitle">Ten quick questions</h2>' +
-    "<p>If every answer is No, your use may be able to take the light-touch route, which is quicker. " +
+    "<p>If every answer is No, your use may be able to take the Light-touch route, which is quicker. " +
     "Any Yes or Not sure simply means the normal route, which is fine and common. Answer honestly: the AI Governance Lead checks these answers with you.</p>" +
     '<ol class="ft-list">' +
     FAST_TRACK_QUESTIONS.map(function (q, i) {
@@ -8449,7 +8449,7 @@ button.ghost{background:transparent;color:#536676;border-color:transparent}
     }
     byId("soFtResult").textContent =
       conflicts.length ? "Your earlier answers suggest at least one of these should be Yes or Not sure: " + conflicts.join("; ") + ". Please check, as this changes the route." :
-      outcome === FT_VALUES.all ? "All ten answers are No: your use may be suitable for the light-touch route. The AI Governance Lead will confirm." :
+      outcome === FT_VALUES.all ? "All ten answers are No: your use may be suitable for the Light-touch route. The AI Governance Lead will confirm." :
       outcome === FT_VALUES.any ? "At least one Yes or Not sure: your use will follow the normal route. That is fine; the AI Governance Lead will guide you." :
       answered ? answered + " of 10 answered." : "";
   }

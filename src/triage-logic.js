@@ -1022,7 +1022,7 @@
       req.eia.startsWith("Potential full assessment") ||
       req.humanRightsPotential ||
       req.supplierDueDiligence;
-    // v3.9.2 (T-01): only a new use can take the light-touch route. AI found already
+    // v3.9.2 (T-01): only a new use can take the Light-touch route. AI found already
     // in use goes through full retrospective intake; a changed use re-enters intake.
     const newUse = situationOf(profile) === SITUATIONS.new && !isFoundInUse(profile);
     return newUse && !results.governanceInvestigation && lowPriority && results.effectiveTierName === "Low" &&
@@ -1075,7 +1075,7 @@
     // Appendix A.4: every model has a model card; proportionate for light-touch.
     evidence.push(lightTouch ? "Model Card (short form: purpose, limits, owner)" : "Model Card");
     evidence.push(
-      "Evidence Index",
+      "Evidence index",
       "Equality Act 2010 section 149 screening (all tiers; equality-owner confirmation)",
       "Human Rights Act 1998 section 6 screening (all tiers; legal-owner confirmation)",
       "Data protection and privacy screening (all tiers; DPO confirmation where relevant)",
@@ -1345,7 +1345,7 @@
           "Monitoring plan with agreed thresholds and who agreed them (AIG-OPS-01 section 7; AIG-OPS-02)",
           "Incident, rollback and suspension arrangements",
           BUSINESS_CONTINUITY_LINK,
-          "Final Model Card and Evidence Index",
+          "Final Model Card and Evidence index",
           ...(atLeast("High") || canAct ? ["Security Review (AIG-ASS-11) outcome confirmed"] : []),
           ...(isResidentFacingGenerativeMedium(profile, results) ? [ADVERSARIAL_TEST] : []),
           "ATRS applicability / publication owner confirmation and evidence reference (pending; case-specific)",
