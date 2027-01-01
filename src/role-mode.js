@@ -55,7 +55,7 @@
   // validates (Part C); any Yes or Unsure means full Intake and triage.
   const FAST_TRACK_QUESTIONS = [
     "Can it take or initiate any action, rather than only produce information for a person to act on (for example sending communications, updating records, invoking tools/APIs, creating transactions or instructing another system)?",
-    "Does it process special-category or criminal offence data or confidential/restricted data, create profiles or inferences about identifiable people, or give access to personal data the user could not already open? (Ordinary personal data the user already handles in their own work, such as names in their own emails or meeting notes, is No.)",
+    "Does it process special category or criminal offence data or confidential/restricted data, create profiles or inferences about identifiable people, or give access to personal data the user could not already open? (Ordinary personal data the user already handles in their own work, such as names in their own emails or meeting notes, is No.)",
     "Could its output influence or support a decision about a resident, employee or other individual, even where a human makes the final decision?",
     "Could it affect access to services, benefits, housing, care, safeguarding, enforcement, eligibility or another statutory function?",
     "Does it interact directly with residents or the public, or publish content externally? (Staff using it themselves for their own work is No.)",
