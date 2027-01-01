@@ -151,7 +151,7 @@
   ft.innerHTML =
     '<p class="eyebrow">Quick screening (Fast-Track, AIG-INV-02)</p>' +
     '<h2 id="soFastTrackTitle">Ten quick questions</h2>' +
-    "<p>If every answer is No, your use may be able to take the light-touch route, which is quicker. " +
+    "<p>If every answer is No, your use may be able to take the Light-touch route, which is quicker. " +
     "Any Yes or Not sure simply means the normal route, which is fine and common. Answer honestly: the AI Governance Lead checks these answers with you.</p>" +
     '<ol class="ft-list">' +
     FAST_TRACK_QUESTIONS.map(function (q, i) {
@@ -195,7 +195,7 @@
     }
     byId("soFtResult").textContent =
       conflicts.length ? "Your earlier answers suggest at least one of these should be Yes or Not sure: " + conflicts.join("; ") + ". Please check, as this changes the route." :
-      outcome === FT_VALUES.all ? "All ten answers are No: your use may be suitable for the light-touch route. The AI Governance Lead will confirm." :
+      outcome === FT_VALUES.all ? "All ten answers are No: your use may be suitable for the Light-touch route. The AI Governance Lead will confirm." :
       outcome === FT_VALUES.any ? "At least one Yes or Not sure: your use will follow the normal route. That is fine; the AI Governance Lead will guide you." :
       answered ? answered + " of 10 answered." : "";
   }
